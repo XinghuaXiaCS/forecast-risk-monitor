@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  forecast-risk-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./outputs/models:/app/outputs/models:ro
+      - ./analysis_results:/app/analysis_results
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

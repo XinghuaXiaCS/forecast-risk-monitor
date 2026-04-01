@@ -1,0 +1,81 @@
+# Forecast Risk Monitor - Default Configuration
+# ================================================
+
+# --- Performance Labeling ---
+labeling:
+  severity_weights:
+    NMAE: 0.4
+    PEAK_E_NORM: 0.3
+    MAXE_NORM: 0.3
+  bad_percentile: 0.80
+  extreme_percentile: 0.95
+
+# --- Feature Engineering ---
+features:
+  weather_regimes_k: 4
+  cdd_hdd_base_temp: 18.0
+  dtw_primary_model: "load_s1"
+
+# --- Model Training ---
+model:
+  test_split_date: 20240701   # Temporal split point
+  val_months: 3               # Validation window in months
+
+  ensemble_weights:
+    xgb: 0.50
+    lgbm: 0.30
+    rf: 0.20
+
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 3
+    scale_pos_weight: auto
+
+  lightgbm:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_samples: 10
+    is_unbalance: true
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 12
+    min_samples_split: 10
+    min_samples_leaf: 5
+    class_weight: balanced
+
+# --- Threshold Optimisation ---
+threshold:
+  cost_false_negative: 10.0   # Cost of missing a bad day
+  cost_false_positive: 1.0    # Cost of a false alarm
+  search_range: [0.05, 0.95]
+
+# --- Calibration ---
+calibration:
+  method: platt               # platt or isotonic
+  n_bins: 10
+
+# --- Anomaly Detection ---
+anomaly:
+  contamination: 0.15
+  n_estimators: 200
+
+# --- Governance ---
+governance:
+  drift:
+    psi_threshold: 0.20
+    ks_alpha: 0.05
+  retraining_cadence: quarterly
+
+# --- Serving ---
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  model_dir: "outputs/models"

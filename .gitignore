@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Proprietary data (not tracked)
+data/raw/
+*.json
+
+# Generated outputs
+analysis_results/
+error_analysis/
+*.pkl
+*.joblib
+
+# Working-directory intermediate files
+daily_risk_features.csv
+daily_risk_scores.csv
+daily_risk_scores_balanced.csv
+daily_risk_scores_enhanced.csv
+daily_risk_scores_ensemble.csv
+daily_labels.csv
+feature_importance.csv
+feature_importance_balanced.csv
+feature_importance_enhanced.csv
+feature_importance_ensemble.csv
+model_diagnostics_balanced.csv
+model_diagnostics_enhanced.csv
+ensemble_performance_comparison.csv
+load.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
