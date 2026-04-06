@@ -1,4 +1,4 @@
-# Forecast Risk Monitor
+# Operational Forecast Risk Early Warning
 
 An end-to-end machine learning system for identifying high-risk electricity load forecast days, built during a data science internship at [Yes Energy](https://www.yesenergy.com/) (Auckland, 2025). The system engineers 90+ features from weather, load, and forecast model data, trains an ensemble of gradient boosting and bagging classifiers, and delivers actionable risk intelligence through explainable scoring, governance monitoring, and a production-ready API.
 
